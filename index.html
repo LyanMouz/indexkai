@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Quem é mais fofo?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #fff176;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      text-align: center;
+      overflow: hidden;
+      height: 100vh;
+      position: relative;
+      user-select: none;
+    }
+
+    h1 {
+      font-size: 2em;
+      padding-top: 50px;
+      color: #333;
+    }
+
+    .emoji-header {
+      font-size: 2rem;
+    }
+
+    button {
+      position: absolute;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
+
+    #lyan-btn {
+      background-color: #f06292;
+      color: white;
+    }
+
+    #kai-btn {
+      background-color: #64b5f6;
+      color: white;
+      left: 60%;
+      top: 50%;
+    }
+
+    #message {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 100vw;
+      background-image: url('https://cdn.discordapp.com/avatars/767159670145941515/356d320f9d165a317ced05618da9f290.png?size=2048');
+      background-size: cover;
+      background-position: center;
+      z-index: 10;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 2em;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px #000;
+      padding: 20px;
+    }
+
+    #message span {
+      background-color: rgba(0,0,0,0.5);
+      padding: 20px;
+      border-radius: 15px;
+      display: inline-block;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="emoji-header">🐥✨💛🍯🎀🧸💫🌟🐣</div>
+  <h1>Qual de nós dois é mais fofo?</h1>
+  <button id="lyan-btn" style="left: 30%; top: 50%;">Lyan</button>
+  <button id="kai-btn">Kai</button>
+
+  <div id="message">
+    <span>🎉 Parabéns, Kai! Você acertou! 🎉</span>
+  </div>
+
+  <script>
+    const lyanBtn = document.getElementById('lyan-btn');
+    const kaiBtn = document.getElementById('kai-btn');
+    const message = document.getElementById('message');
+
+    function moveButton(btn) {
+      const padding = 80;
+      const maxX = window.innerWidth - btn.offsetWidth - padding;
+      const maxY = window.innerHeight - btn.offsetHeight - padding;
+      const randX = Math.random() * maxX + padding / 2;
+      const randY = Math.random() * maxY + padding / 2;
+      btn.style.left = randX + 'px';
+      btn.style.top = randY + 'px';
+    }
+
+    lyanBtn.addEventListener('mouseenter', () => moveButton(lyanBtn));
+    lyanBtn.addEventListener('touchstart', () => moveButton(lyanBtn));
+
+    kaiBtn.addEventListener('click', () => {
+      message.style.display = 'flex';
+    });
+
+    // Ajusta posição do botão ao carregar
+    window.onload = () => {
+      moveButton(lyanBtn);
+    };
+  </script>
+</body>
+</html>
